@@ -1,0 +1,544 @@
+/******************** 命名 Class 時，前面需加 momoStyle_ ********************/
+/* SHU 2027/01 藍油 KV - 整理版
+   已合併重複選擇器與後段覆寫，依頁面結構及功能分類。
+   Bootstrap 網格、對齊與標準間距由 HTML Utility Classes 管理；此檔僅保留視覺與特殊版型。
+*/
+
+/* =========================================================
+   01. 字型與全站基礎
+   ========================================================= */
+
+/* 英數使用 Helvetica Neue，中文沿用系統字型 */
+@font-face {
+    font-family: "SHUNum";
+    src: local("HelveticaNeue-Bold"), url(HelveticaNeue-Bold.ttf) format("truetype");
+    font-weight: 100 900;
+    unicode-range: U+0020-007E;
+    size-adjust: 108%;
+    font-display: swap;
+}
+
+:root {
+    --navColor: #920000;
+    --navColor_hover: #bb0000;
+    --SHUfont: "SHUNum", -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+        "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+html {
+    color: #000;
+    text-align: center;
+        scroll-behavior: smooth;
+
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #eaf5fd;
+}
+
+.momoStyle_mainArea {
+    z-index: 99;
+}
+
+.momoStyle_WRAPPER {
+    width: 100%;
+    background-image: none;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* 固定品牌背景，內容本身保持透明 */
+.momoStyle_WRAPPER::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #eaf5fd url(SHU_BG.jpg) center / cover no-repeat;
+}
+
+.momoStyle_WRAPPER .momoStyle_mainArea,
+.momoStyle_WRAPPER a,
+.momoStyle_WRAPPER a:hover,
+.momoStyle_WRAPPER a:focus {
+    text-decoration: none;
+}
+
+.momoStyle_WRAPPER .momoStyle_mainArea,
+.SHUnavbar a,
+.safeText,
+.SHUsec_title {
+    font-family: var(--SHUfont);
+}
+
+/* =========================================================
+   02. 共用版型與舊版元件相容樣式
+   Bootstrap row 對齊與間距由 HTML class 控制
+   ========================================================= */
+
+.col-6 {
+    background-image: none;
+    background-size: 100%;
+    transition-duration: .3s;
+}
+
+.col-6 .row img {
+    display: none;
+}
+
+.col-6 .row img:first-child {
+    display: block;
+}
+
+.col-6 a:hover {
+    cursor: pointer;
+}
+
+.LUXEpromoteBN > a {
+    display: none !important;
+}
+
+.LUXEpromoteBN > a:first-child {
+    display: block !important;
+}
+
+.LUXEfloatingBG {
+    position: absolute;
+    top: 100vh;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(LUXEfloatingBG.png);
+    background-size: 100%;
+    background-position: center;
+    background-repeat: repeat-y;
+    transition: .5s linear;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+.safeText {
+    color: #000;
+    text-align: center;
+    font-size: .8rem;
+    font-weight: bold;
+}
+
+.white {
+    color: #fff;
+}
+
+.LUXEcategorytitle {
+    cursor: default;
+}
+
+.LUXEcategorytitle span {
+    font-size: 36px;
+}
+
+.lip {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* =========================================================
+   03. 頁首品牌區與導覽列
+   ========================================================= */
+
+.SHUhead {
+    background: rgba(255, 255, 255, .55);
+}
+
+.SHUnavbar a {
+    color: #0b3d6e !important;
+    padding: .4em 0;
+    background-size: 70%;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    border-right: #8bbbe0 solid .5px;
+    transition-duration: .3s;
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1.2rem;
+    letter-spacing: 3px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.SHUnavbar a:last-child {
+    border-right: 0;
+}
+
+.SHUnavbar a:hover {
+    color: #0b3d6e !important;
+    background: rgba(120, 190, 240, .3);
+    opacity: 1;
+}
+
+/* =========================================================
+   04. 主視覺輪播
+   ========================================================= */
+
+.LUXEswiper {
+    --swiper-theme-color: #fff;
+    --swiper-navigation-color: #fff;
+    --swiper-navigation-size: 30px;
+}
+
+.SPswiper {
+    --swiper-theme-color: #b95eee;
+    --swiper-navigation-color: #b95eee;
+    --swiper-navigation-size: 30px;
+    padding-bottom: 0;
+    height: auto;
+}
+
+.swiper-pagination {
+    width: 100%;
+    left: 0;
+    bottom: 5%;
+}
+
+.swiper-wrapper {
+    padding-bottom: 0;
+}
+
+.carousel2102 {
+    margin-top: -42%;
+}
+
+/* =========================================================
+   05. 會員區與分類入口按鈕
+   ========================================================= */
+
+.SHUbtn_area {
+    background: rgba(0, 0, 0, .35);
+}
+
+.SHUbtn_item {
+    transition: transform .3s;
+}
+
+.SHUbtn_item:hover {
+    transform: translateY(-6px);
+}
+
+/* =========================================================
+   06. 滿額贈與分類標題
+   ========================================================= */
+
+.LUXEPositionAN {
+    transform: translate(0, 0);
+    transition-duration: .3s;
+}
+
+.LUXEPositionAN:hover {
+    transform: translate(0, -8px);
+}
+
+/* =========================================================
+   07. 年度新品區
+   ========================================================= */
+
+.SHUsec_title {
+    color: #0b3d6e;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.SHUmarquee {
+    position: relative;
+    padding-top: 50%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.SHUmarquee::-webkit-scrollbar {
+    display: none;
+}
+
+.SHUmarquee_track {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+}
+
+.SHUmarquee_item {
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.SHUmarquee_item a {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    cursor: pointer;
+}
+
+.momoStyle_mainArea .SHUmarquee_item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.SHUmarquee.is-drag,
+.momoStyle_mainArea .SHUmarquee.is-drag a {
+    cursor: grabbing;
+}
+
+.SHUnew_name {
+    color: #111;
+    text-align: center;
+    line-height: 1.4;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.SHUnew_slogan {
+    color: #0b6fb8;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   08. 影片區
+   ========================================================= */
+
+.SHUvideo_wide {
+    position: relative;
+    padding-top: 56.25%;
+}
+
+.SHUvideo iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* =========================================================
+   09. 商品名稱、價格與註記
+   ========================================================= */
+
+.SHUprod_name {
+    color: #111;
+    text-align: center;
+    line-height: 1.35;
+    font-size: 2.25rem;
+    font-weight: 600;
+}
+
+.SHUprod_price {
+    color: #111;
+    text-align: center;
+    line-height: 1.2;
+    font-size: 1.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.SHUprod_price i {
+    font-style: normal;
+}
+
+.SHUprod_price b {
+    color: #a00012;
+    font-family: var(--SHUfont);
+    font-weight: 600;
+}
+
+.SHUprod_price em {
+    position: relative;
+    top: .04em;
+    font-style: normal;
+    font-size: 1.6em;
+}
+
+.SHUprod_num {
+    position: relative;
+    top: .05em;
+}
+
+/* 純文字標籤不攔截商品區點擊 */
+.SHUprod_name,
+.SHUprod_price,
+.SHUnew_name,
+.SHUnew_slogan,
+.SHUsec_title,
+.safeText,
+.LUXEcategorytitle {
+    pointer-events: none;
+    cursor: default;
+}
+
+/* =========================================================
+   10. 動態效果與頁面工具
+   ========================================================= */
+
+.SHUImageAN {
+    transition-duration: .3s;
+}
+
+.SHUImageAN:hover {
+    transition-duration: .3s;
+    filter: brightness(1);
+    -webkit-filter: brightness(1);
+    transform: scale(.97);
+}
+
+.LUXEscaleAN {
+    transition-duration: .3s;
+    margin-bottom: 3%;
+}
+
+.LUXEscaleAN:hover {
+    transform: scale(.97);
+    cursor: pointer;
+}
+
+#LUXEScrolltoTopBtn {
+    width: 70px;
+    position: fixed;
+    right: 1%;
+    bottom: 3%;
+    height: auto;
+    opacity: 0;
+    transition-duration: .3s;
+    z-index: 99;
+}
+
+#LUXEScrolltoTopBtn:hover {
+    cursor: pointer;
+    opacity: 1;
+}
+
+/* =========================================================
+   11. 平板與手機版
+   ========================================================= */
+
+@media screen and (max-width: 768px) {
+    /* 舊版手機版背景相容 */
+    .container > .row,
+    .mbBG {
+        background-image: url(LUXEBGm.jpg);
+        background-position: top center;
+        background-size: cover;
+    }
+
+    .col-6:hover {
+        filter: none;
+        -webkit-filter: none;
+        background-image: none;
+    }
+
+    .previewArea {
+        background-image: none;
+    }
+
+    .Area_LUXEnavbar {
+        margin-bottom: 0 !important;
+        z-index: 99;
+    }
+
+    .Area_LUXEnavbar .Area_LUXEnavbar_box {
+        display: inline-flex;
+        width: auto;
+        max-width: inherit;
+        overflow-y: hidden;
+        overflow-x: auto;
+        justify-content: flex-start !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: .5em;
+    }
+
+    .SHUnavbar {
+        flex-wrap: nowrap;
+        align-items: center;
+        padding: .5em;
+    }
+
+    .SHUnavbar a {
+        opacity: 1;
+        white-space: nowrap;
+        padding: 0 .8em;
+        font-size: 1.08rem;
+        line-height: 1.08rem;
+    }
+
+    .SHUnavbar a:last-child {
+        margin-right: 0;
+    }
+
+    .carousel2102 {
+        margin-top: -55%;
+    }
+
+    .swiper-pagination {
+        bottom: 5%;
+    }
+
+    .swiper-wrapper {
+        min-height: 30vw;
+        height: auto;
+    }
+
+    .LIPswiper .swiper-wrapper {
+        min-height: 105vw;
+    }
+}
+
+/* 商品資訊與新品跑馬燈手機版尺寸 */
+@media screen and (max-width: 767px) {
+    .SHUprod_name {
+        font-size: 3.9vw;
+    }
+
+    .SHUprod_price {
+        font-size: 3.9vw;
+    }
+
+    .SHUprod_price .SHUprod_label {
+        display: none;
+    }
+
+    .SHUprod_price em {
+        font-size: 1.35em;
+    }
+
+    .SHUnew_name {
+        font-size: 4.2vw;
+    }
+
+    .SHUnew_slogan {
+        font-size: 3.7vw;
+    }
+
+    .SHUmarquee {
+        padding-top: 90%;
+    }
+
+    .SHUmarquee_item {
+        flex-basis: 56%;
+    }
+}
